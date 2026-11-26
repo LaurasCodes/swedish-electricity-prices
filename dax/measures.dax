@@ -1,0 +1,21 @@
+// All measures live in the ElDaily table. Prices are öre/kWh, excl. VAT.
+
+Avg Price = AVERAGE ( ElDaily[AvgPrice] )                                   // 0.0
+
+Avg Price SE1 = CALCULATE ( [Avg Price], DimZone[Zone] = "SE1" )            // 0.0
+Avg Price SE4 = CALCULATE ( [Avg Price], DimZone[Zone] = "SE4" )            // 0.0
+North-South Gap = [Avg Price SE4] - [Avg Price SE1]                          // 0.0
+
+Peak Daily Price = MAX ( ElDaily[AvgPrice] )                                 // 0.0
+
+// Share of all price intervals (hours, later 15-minute slots) with a price below zero
+Negative Price Share =
+DIVIDE (
+    SUMX ( ElDaily, ElDaily[NegativeShare] * ElDaily[Intervals] ),
+    SUM ( ElDaily[Intervals] )
+)                                                                            // 0.0%
+
+// Average gap between the day's highest and lowest interval price
+Avg Daily Swing = AVERAGEX ( ElDaily, ElDaily[MaxPrice] - ElDaily[MinPrice] ) // 0.0
+
+Profile Price = AVERAGE ( ElProfile[ProfilePrice] )                          // 0.0
