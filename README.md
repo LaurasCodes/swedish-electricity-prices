@@ -75,7 +75,7 @@ See [`dax/measures.dax`](dax/measures.dax). The main ones:
 - **Header:** title, LinkedIn link, Year slicer (tiles) and Price zone slicer (dropdown)
 - **KPI cards:** average price, north–south gap, highest daily average, share of negative-price intervals, average daily swing
 - **Left column:** average price by zone (bar), and a zone × year matrix with a heat-map background
-- **Right column:** line charts with markers for monthly price by zone, monthly SE4–SE1 gap, and the typical 24-hour price curve
+- **Right column:** three single-colour line charts: monthly spot price, monthly SE4–SE1 gap, and the typical 24-hour price curve. Pick a zone in the Price zone slicer to see one zone's line; with all zones selected the line shows the average across zones
 - Year slicer filters the cards, bar and matrix; the trend lines always show the full 2022–2026 period so the context stays visible. The zone slicer filters everything.
 
 ## Repository contents
